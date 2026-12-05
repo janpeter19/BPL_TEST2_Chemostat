@@ -6,6 +6,7 @@
 # 2026-09-14 - Move definition of stateValue to the fmu_explore_pyfmi module ver 1.2.0
 # 2026-09-18 - Decrease the framework to what is necessary and move matlotlib to the other setup-file
 # 2026-09-26 - Change indentaiton from 3 spaces to 4 using black
+# 2026-12-05 - Keep model, change to time_discrete_states, clean-up liset model
 # ------------------------------------------------------------------------------------------------------------------
 
 #--------------------------------------------------------------------------------------------------
@@ -77,7 +78,7 @@ else:
 simulationTime = 60.0
 
 # Dictionary of time discrete states
-timeDiscreteStates = {}
+time_discrete_states = {}
 
 # Define a minimal compoent list of the model as a starting point for describe('parts')
 component_list_minimum = ["bioreactor", "bioreactor.culture"]
@@ -154,10 +155,10 @@ ax = []
 # Create list of pens for the diagrams
 lines = ["-", "--", ":", "-."]
 
+
 # -------------------------------------------------------------------------------------------------
 #  Specific application constructs: external function
 # -------------------------------------------------------------------------------------------------
-
 
 # Define maximal performance criteria
 def cstrProdMax(model=model):
@@ -167,3 +168,10 @@ def cstrProdMax(model=model):
     V_nom = model.get("bioreactor.V_start")
     FX_max = mu_max * X_max * V_nom
     return FX_max[0]
+
+
+#------------------------------------------------------------------------------------------------------------------
+#  Clean-up
+#------------------------------------------------------------------------------------------------------------------
+
+del model
