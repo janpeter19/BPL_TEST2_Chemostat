@@ -44,7 +44,7 @@ elif platform.system() == "Linux":
         if flag_type in ["ME", "me"]:
             fmu_model = "BPL_TEST2_Chemostat_linux_om_me.fmu"
 #            fmu_model = "BPL_TEST2_Chemostat_linux_2404_om_me.fmu"
-            mode = read_model_description(fmu_model)
+            model = read_model_description(fmu_model)
     else:
         print("There is no FMU for this platform")
 
