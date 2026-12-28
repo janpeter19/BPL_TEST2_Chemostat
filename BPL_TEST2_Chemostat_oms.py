@@ -7,6 +7,7 @@
 # 2026-09-26 - Change indentaiton from 3 spaces to 4 using black
 # 2026-11-04 - Adjusted for OMSimulator
 # 2026-12-11 - Change to time_discrete_states
+# 2026-12-28 - Try to make cstrProdMax work by making a local model temporarily
 # ------------------------------------------------------------------------------------------------------------------
 
 # -------------------------------------------------------------------------------------------------
@@ -150,9 +151,9 @@ model.instantiate()
 # Define maximal performance criteria
 def cstrProdMax():
     """Calculate from the model maximal chemostat productivity FX_max"""
-    X_max = model.getValue("Chemostat.bioreactor.culture.Y") * model.getValue("Chemostat.feedtank.c_in[2]")
-    mu_max = model.getValue("Chemostat.bioreactor.culture.Y") * model.getValue("Chemostat.bioreactor.culture.qSmax")
-    V_nom = model.getValue("Chemostat.bioreactor.V_start")
+    X_max = model.getValue("bioreactor.culture.Y") * model.getValue("feedtank.c_in[2]")
+    mu_max = model.getValue("bioreactor.culture.Y") * model.getValue("bioreactor.culture.qSmax")
+    V_nom = model.getValue("bioreactor.V_start")
     FX_max = mu_max * X_max * V_nom
     return FX_max
     
