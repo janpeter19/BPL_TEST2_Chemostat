@@ -144,7 +144,7 @@ lines = ["-", "--", ":", "-."]
 # -------------------------------------------------------------------------------------------------
 
 import OMSimulator as oms
-model = oms.FMU(self.fmu_model)
+model = oms.FMU(fmu_model)
 
 # Define maximal performance criteria
 def cstrProdMax():
