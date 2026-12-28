@@ -144,10 +144,6 @@ lines = ["-", "--", ":", "-."]
 #  Specific application constructs: external function
 # -------------------------------------------------------------------------------------------------
 
-#import OMSimulator as oms
-#model = oms.FMU(fmu_model)
-#model.instantiate()
-
 # Define maximal performance criteria
 def cstrProdMax():
     """Calculate from the model maximal chemostat productivity FX_max"""
@@ -156,13 +152,4 @@ def cstrProdMax():
     V_nom = model_get("bioreactor.V_start")
     FX_max = mu_max * X_max * V_nom
     return FX_max
-    
-#------------------------------------------------------------------------------------------------------------------
-#  Clean-up
-#------------------------------------------------------------------------------------------------------------------
-
-#model.terminate()
-#model.delete()
-
-#del model
 

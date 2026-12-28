@@ -10,7 +10,7 @@
 # 2026-11-04 - Adjusted for OMSimulator
 # 2026-11-25 - Now component_list_minimum is handled as a parameter the class of FMU_explore
 # 2026-12-11 - Change to time_discrete_states
-# 2026-12-28 - Include cstrProdMax level in one diagram
+# 2026-12-28 - Include cstrProdMax level in the diagrams now fixed using import buitins in the notebook
 # ------------------------------------------------------------------------------------------------------------------
 
 # --------------------------------------------------------------------------------------------------
