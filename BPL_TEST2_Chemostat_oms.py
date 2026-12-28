@@ -154,7 +154,7 @@ def cstrProdMax():
     mu_max = model.getValue("bioreactor.culture.Y") * model.getValue("bioreactor.culture.qSmax")
     V_nom = model.getValue("bioreactor.V_start")
     FX_max = mu_max * X_max * V_nom
-    return FX_max[0]
+    return FX_max
     
 #------------------------------------------------------------------------------------------------------------------
 #  Clean-up
