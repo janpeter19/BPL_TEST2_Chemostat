@@ -7,7 +7,7 @@
 # 2026-09-26 - Change indentaiton from 3 spaces to 4 using black
 # 2026-11-04 - Adjusted for OMSimulator
 # 2026-12-11 - Change to time_discrete_states
-# 2026-12-28 - Try to make cstrProdMax work by making a local model temporarily
+# 2026-12-28 - Make cstrProdMax work by relying on "builtins" in the Jupyter notebook
 # ------------------------------------------------------------------------------------------------------------------
 
 # -------------------------------------------------------------------------------------------------
@@ -151,9 +151,9 @@ lines = ["-", "--", ":", "-."]
 # Define maximal performance criteria
 def cstrProdMax():
     """Calculate from the model maximal chemostat productivity FX_max"""
-    X_max = Application.model.getValue("bioreactor.culture.Y") * Application.model.getValue("feedtank.c_in[2]")
-    mu_max = Application.model.getValue("bioreactor.culture.Y") * Application.model.getValue("bioreactor.culture.qSmax")
-    V_nom = Application.model.getValue("bioreactor.V_start")
+    X_max = model_get("bioreactor.culture.Y") * model_get("feedtank.c_in[2]")
+    mu_max = model_get("bioreactor.culture.Y") * model_get("bioreactor.culture.qSmax")
+    V_nom = model_get("bioreactor.V_start")
     FX_max = mu_max * X_max * V_nom
     return FX_max
     
