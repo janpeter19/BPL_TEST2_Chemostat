@@ -6,6 +6,7 @@
 # 2026-09-18 - Decrease the framework to what is necessary and move matlotlib to the other setup-file
 # 2026-09-26 - Change indentaiton from 3 spaces to 4 using black
 # 2026-12-11 - Change to time_discrete_states, section Clean-up at the end with delete model, change to model
+# 2026-12-28 - Correct cstrProdMax return statement 
 # ------------------------------------------------------------------------------------------------------------------
 
 # -------------------------------------------------------------------------------------------------
@@ -183,7 +184,7 @@ def cstrProdMax():
     mu_max = model_get("bioreactor.culture.Y") * model_get("bioreactor.culture.qSmax")
     V_nom = model_get("bioreactor.V_start")
     FX_max = mu_max * X_max * V_nom
-    return FX_max[0]
+    return FX_max
     
 #------------------------------------------------------------------------------------------------------------------
 #  Clean-up
