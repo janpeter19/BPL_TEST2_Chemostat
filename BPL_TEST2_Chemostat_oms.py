@@ -7,7 +7,6 @@
 # 2026-09-26 - Change indentaiton from 3 spaces to 4 using black
 # 2026-11-04 - Adjusted for OMSimulator
 # 2026-12-11 - Change to time_discrete_states
-# 2026-12-28 - Move def cstrProdMax to the second setup-file
 # ------------------------------------------------------------------------------------------------------------------
 
 # -------------------------------------------------------------------------------------------------
@@ -40,11 +39,8 @@ elif platform.system() == "Linux":
         print("Linux - run FMU pre-compiled OpenModelica")
         if flag_type in ["CS", "cs"]:
             fmu_model = "BPL_TEST2_Chemostat_linux_om_cs.fmu"
-#            model_description = read_model_description(fmu_model)
         if flag_type in ["ME", "me"]:
             fmu_model = "BPL_TEST2_Chemostat_linux_om_me.fmu"
-#            fmu_model = "BPL_TEST2_Chemostat_linux_2404_om_me.fmu"
-#            model_description = read_model_description(fmu_model)
     else:
         print("There is no FMU for this platform")
 
@@ -143,4 +139,25 @@ ax = []
 # Create list of pens for the diagrams
 lines = ["-", "--", ":", "-."]
 
+# -------------------------------------------------------------------------------------------------
+#  Specific application constructs: external function
+# -------------------------------------------------------------------------------------------------
+
+import OMSimulator as oms
+model = oms.FMU(self.fmu_model)
+
+# Define maximal performance criteria
+def cstrProdMax():
+    """Calculate from the model maximal chemostat productivity FX_max"""
+    X_max = model.getValue("bioreactor.culture.Y") * model.getValue("feedtank.c_in[2]")
+    mu_max = model.getValue("bioreactor.culture.Y") * model.getValue("bioreactor.culture.qSmax")
+    V_nom = model.getValue("bioreactor.V_start")
+    FX_max = mu_max * X_max * V_nom
+    return FX_max[0]
+    
+#------------------------------------------------------------------------------------------------------------------
+#  Clean-up
+#------------------------------------------------------------------------------------------------------------------
+
+del model
 

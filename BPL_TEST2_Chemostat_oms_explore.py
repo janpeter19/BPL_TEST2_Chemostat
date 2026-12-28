@@ -10,7 +10,6 @@
 # 2026-11-04 - Adjusted for OMSimulator
 # 2026-11-25 - Now component_list_minimum is handled as a parameter the class of FMU_explore
 # 2026-12-11 - Change to time_discrete_states
-# 2026-12-28 - Move def cstrProdMax to this second setup-file
 # ------------------------------------------------------------------------------------------------------------------
 
 # --------------------------------------------------------------------------------------------------
@@ -21,24 +20,10 @@ import numpy as np
 import scipy.io
 import matplotlib.pyplot as plt
 
-# -------------------------------------------------------------------------------------------------
-#  Specific application constructs: external function
-# -------------------------------------------------------------------------------------------------
-
-
-# Define maximal performance criteria
-def cstrProdMax():
-    """Calculate from the model maximal chemostat productivity FX_max"""
-    X_max = model_get("bioreactor.culture.Y") * model_get("feedtank.c_in[2]")
-    mu_max = model_get("bioreactor.culture.Y") * model_get("bioreactor.culture.qSmax")
-    V_nom = model_get("bioreactor.V_start")
-    FX_max = mu_max * X_max * V_nom
-    return FX_max[0]
 
 # --------------------------------------------------------------------------------------------------
 #  Specific application functions: newplot(), describe()
 # --------------------------------------------------------------------------------------------------
-
 
 def newplot(title="Chemostat cultivation", plotType="TimeSeries"):
     """Standard plot window, two possibilities:
