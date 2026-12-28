@@ -10,6 +10,7 @@
 # 2026-11-04 - Adjusted for OMSimulator
 # 2026-11-25 - Now component_list_minimum is handled as a parameter the class of FMU_explore
 # 2026-12-11 - Change to time_discrete_states
+# 2026-12-28 - Include cstrProdMax level in one diagram
 # ------------------------------------------------------------------------------------------------------------------
 
 # --------------------------------------------------------------------------------------------------
@@ -74,7 +75,7 @@ def newplot(title="Chemostat cultivation", plotType="TimeSeries"):
         diagrams.append(
             "ax[2].plot(t,sim_res['Chemostat.bioreactor.inlet[1].F']*sim_res['Chemostat.bioreactor.c[1]'],color='b',linestyle=linetype)"
         )
-#        diagrams.append("ax[2].plot([0, simulationTime], [cstrProdMax(), cstrProdMax()], color='r',linestyle=linetype)")
+        diagrams.append("ax[2].plot([0, simulationTime], [cstrProdMax(), cstrProdMax()], color='r',linestyle=linetype)")
         diagrams.append("ax[2].legend(['FX','FX_max'])")
         diagrams.append("ax[3].plot(t,sim_res['Chemostat.D'],color='b',linestyle=linetype)")
         diagrams.append(
