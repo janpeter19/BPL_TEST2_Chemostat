@@ -9,6 +9,7 @@
 # 2026-10-24 - Added clean-up section at the end
 # 2026-12-11 - Modified describe_parts() by eliminating the parametr model_list_minimum
 # 2026-12-28 - Include cstrProdMax level in the diagrams now fixed using import buitins in the notebook
+# 2026-12-29 - Fixed plot of cstrProdMax() correcting time part
 # ------------------------------------------------------------------------------------------------------------------
 
 # --------------------------------------------------------------------------------------------------
@@ -72,7 +73,7 @@ def newplot(title="Chemostat cultivation", plotType="TimeSeries"):
         diagrams.append(
             "ax[2].plot(t,sim_res['bioreactor.inlet[1].F']*sim_res['bioreactor.c[1]'],color='b',linestyle=linetype)"
         )
-        diagrams.append("ax[2].plot([0, simulationTime], [cstrProdMax(), cstrProdMax()], color='r',linestyle=linetype)")
+        diagrams.append("ax[2].plot([t[0], t[-1]], [cstrProdMax(), cstrProdMax()], color='r',linestyle=linetype)")
         diagrams.append("ax[2].legend(['FX','FX_max'])")
         diagrams.append("ax[3].plot(t,sim_res['D'],color='b',linestyle=linetype)")
         diagrams.append(
